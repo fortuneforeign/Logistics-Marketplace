@@ -3,8 +3,54 @@ import sqlite3
 from datetime import datetime
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+import sqlite3
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "database.db")
+def init_db():
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            user_type TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS loads (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            origin TEXT NOT NULL,
+            destination TEXT NOT NULL,
+            weight TEXT NOT NULL,
+            username TEXT NOT NULL,
+            created_at TEXT,
+            nr_pallet INTEGER
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            load_id INTEGER NOT NULL,
+            sender TEXT NOT NULL,
+            receiver TEXT NOT NULL,
+            message TEXT NOT NULL,
+            price REAL
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
 
 app = Flask(__name__)
+
+if not os.path.exists(DATABASE):
+    init_db()
 
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
 
@@ -23,7 +69,7 @@ def login():
     email = request.form.get("email")
     password = request.form.get("password")
 
-    conn = sqlite3.connect("database.db")
+    conn = conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -73,7 +119,7 @@ def profile_sh():
             flash("Please enter a new password")
             return redirect("/profile_sh")
 
-        conn = sqlite3.connect("database.db")
+        conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
 
         cursor.execute(
@@ -121,7 +167,7 @@ def profile_sh():
 
         return redirect("/profile_sh")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -167,7 +213,7 @@ def profile_cr():
         new_password = request.form.get("new_password")
 
         if new_password:
-            conn = sqlite3.connect("database.db")
+            conn = sqlite3.connect(DATABASE)
             cursor = conn.cursor()
 
             cursor.execute(
@@ -206,7 +252,7 @@ def profile_cr():
             flash("Password successfully changed")
             return redirect("/profile_cr")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     # Total offers sent
@@ -266,7 +312,7 @@ def register():
 
     hashed_password = generate_password_hash(password, method="pbkdf2:sha256")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -333,7 +379,7 @@ def post_load():
     if not nr_pallet:
         return "Weight required"
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -358,7 +404,7 @@ def my_loads():
 
     print("SESSION USERNAME =", username)
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -385,7 +431,7 @@ def av_loads():
     if session.get("user_type") != "Carrier":
         return redirect("/login")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -411,7 +457,7 @@ def contact_load_cr(load_id):
     if not username:
         return redirect("/login")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -462,7 +508,7 @@ def messages_sh():
     if not username:
         return redirect("/login")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
@@ -499,7 +545,7 @@ def messages_cr():
     if not username:
         return redirect("/login")
 
-    conn = sqlite3.connect("database.db")
+    conn = sqlite3.connect(DATABASE)
     cursor = conn.cursor()
 
     cursor.execute(
