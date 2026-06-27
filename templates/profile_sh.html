@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <h1>WELCOME {{ username }}</h1>
+
+
+    <p>
+        Use the navigation menu to post loads, view your loads, and manage messages from carriers.
+    </p>
+
+    <div class="card">
+
+    <h3>Your Statistics</h3>
+
+    <p>
+        <strong>Loads Posted:</strong>
+        {{ loads_count }}
+    </p>
+
+    <p>
+        <strong>Offers Received:</strong>
+        {{ offers_count }}
+    </p>
+
+</div>
+
+    <div class="card">
+
+        <h3>Change Password</h3>
+
+        <form method="POST">
+
+            <input
+                type="password"
+                name="new_password"
+                placeholder="Enter new password">
+
+            <button type="submit">
+                Change Password
+            </button>
+
+        </form>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

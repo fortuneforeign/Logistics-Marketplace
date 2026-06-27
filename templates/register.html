@@ -1,0 +1,42 @@
+{% extends "layout.html" %} {% block body %}
+
+<div class="card">
+    <h1>
+        Please register via your Company name as username, e-mail and choose a
+        password
+    </h1>
+
+    <form action="/register" method="post">
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        />
+
+        <input type="email" name="email" placeholder="Enter e-mail" required />
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        />
+
+        <div class="user-type">
+            <label class="radio">
+                <input type="radio" name="user_type" value="Shipper" required />
+                I have loads
+            </label>
+
+            <label class="radio">
+                <input type="radio" name="user_type" value="Carrier" />
+                I have carrier
+            </label>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <h1>WELCOME {{ username }}</h1>
+
+    <h2>Contact Shipper</h2>
+
+    <div class="card">
+
+        <p>
+            <strong>Origin:</strong>
+            {{ load[1] }}
+        </p>
+
+        <p>
+            <strong>Destination:</strong>
+            {{ load[2] }}
+        </p>
+
+        <p>
+            <strong>Number of Pallets:</strong>
+            {{ load[6] }}
+        </p>
+
+        <p>
+            <strong>Weight:</strong>
+            {{ load[3] }} kg
+        </p>
+
+        <p>
+            <strong>Shipper:</strong>
+            {{ load[4] }}
+        </p>
+
+        {% if load|length > 5 %}
+        <p>
+            <strong>Posted:</strong>
+            {{ load[5] }}
+        </p>
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <div class="card">
+
+        <form method="POST">
+
+            <textarea
+                name="message"
+                rows="6"
+                placeholder="Tell the shipper about your truck, rate, availability..."
+                required></textarea>
+            
+            <label>Price Offer (€)</label>
+            <input
+            type="number"
+            step="0.01"
+            name="price"
+            placeholder="e.g. 1250.00"
+            required >
+
+
+            <br><br>
+
+            <button type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "layout.html" %} {% block body %}
+
+<div class="container">
+
+    <h2>Sent Messages</h2>
+
+    {% if messages %} {% for message in messages %}
+
+    <div class="card">
+        <p>
+            <strong>Origin:</strong>
+            {{ message[0] }}
+        </p>
+
+        <p>
+            <strong>Destination:</strong>
+            {{ message[1] }}
+        </p>
+
+        <p>
+            <strong>Shipper:</strong>
+            {{ message[2] }}
+        </p>
+
+        <p>
+            <strong>Price offer:</strong>
+            {{ message[4] }} 
+        </p>
+
+        <p>
+            <strong>Your Message:</strong>
+            {{ message[3] }}
+        </p>
+    </div>
+
+    {% endfor %} {% else %}
+
+    <div class="card">
+        <p>You have not sent any messages yet.</p>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

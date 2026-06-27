@@ -1,0 +1,69 @@
+{% extends "layout.html" %} {% block body %}
+
+<section class="hero">
+    <img src="{{ url_for('static', filename='hero.jpg') }}" />
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1>Logistics Marketplace</h1>
+        <p>Connect Shippers and Carriers Across Europe
+            Post freight loads, receive transport offers,
+            and grow your logistics network.</p>
+    </div>
+</section>
+
+<div class="home-container">
+    <h2>Welcome to Logistics Marketplace</h2>
+
+    <p>
+        Connect shippers and carriers, post loads, find freight opportunities,
+        and grow your business.
+    </p>
+
+    <div class="container">
+
+    <h2>How It Works</h2>
+
+    <div class="card">
+        <h3>For Shippers</h3>
+
+        <p>1. Post your load</p>
+        <p>2. Receive transport offers</p>
+        <p>3. Choose the best carrier</p>
+    </div>
+
+    <div class="card">
+        <h3>For Carriers</h3>
+
+        <p>1. Browse available loads</p>
+        <p>2. Submit a price offer</p>
+        <p>3. Secure transport jobs</p>
+    </div>
+
+    <div class="container">
+
+    <h2>Why Use Logistics Marketplace?</h2>
+
+    <div class="card">
+        <h3>Load Management</h3>
+        <p>Create and manage freight loads.</p>
+    </div>
+
+    <div class="card">
+        <h3>Price Offers</h3>
+        <p>Receive competitive offers from carriers.</p>
+    </div>
+
+    <div class="card">
+        <h3>Direct Messaging</h3>
+        <p>Communicate directly with transport partners.</p>
+    </div>
+
+</div>
+
+</div>
+
+    <a href="/register" class="btn"> Get Started </a>
+</div>
+{% endblock %}

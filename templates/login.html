@@ -1,0 +1,15 @@
+{% extends "layout.html" %} {% block body %}
+
+<h1>WELCOME TO LOGISTICS MARKETPLACE</h1>
+
+<h2>Where shippers and carriers meet</h2>
+
+<form action="/login" method="post">
+    <input type="email" name="email" placeholder="Email" />
+
+    <input type="password" name="password" placeholder="Password" />
+
+    <button type="submit">Login</button>
+</form>
+
+{% endblock %}

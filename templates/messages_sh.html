@@ -1,0 +1,30 @@
+{% extends "layout.html" %} {% block body %}
+
+<div class="container">
+
+    <h2>Inbox</h2>
+
+    {% if messages %} {% for message in messages %}
+
+    <div class="card">
+        <p><strong>Origin:</strong> {{ message[2] }}</p>
+
+        <p><strong>Destination:</strong> {{ message[3] }}</p>
+
+        <p><strong>From:</strong> {{ message[0] }}</p>
+
+        <p><strong>Price Offer:</strong> €{{ message[4] }}</p>
+
+        <p>{{ message[1] }}</p>
+    </div>
+
+    {% endfor %} {% else %}
+
+    <div class="card">
+        <p>No messages yet.</p>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

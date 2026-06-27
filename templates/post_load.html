@@ -1,0 +1,52 @@
+
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <h1>
+        Dear {{ username }}, you can fill in the following details
+        and submit the form to be seen by carriers
+    </h1>
+
+    <div class="card">
+
+        <form action="{{ url_for('post_load') }}" method="POST">
+
+            <input
+                type="text"
+                name="origin"
+                placeholder="Origin"
+                required>
+
+            <input
+                type="text"
+                name="destination"
+                placeholder="Destination"
+                required>
+
+            <input
+                type="number"
+                name="nr_pallet"
+                placeholder="Number of pallets"
+                required>
+
+            <input
+                type="number"
+                name="weight"
+                placeholder="Weight (kg)"
+                required>
+
+
+            <button type="submit">
+                Post Load
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

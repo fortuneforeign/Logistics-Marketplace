@@ -1,0 +1,94 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Marketplace</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='mystyle.css') }}">
+</head>
+
+<body>
+
+<nav class="sidebar">
+
+    {% if session.get('user_type') == 'Shipper' %}
+
+        <a class="nav-link" href="{{ url_for('profile_sh') }}">
+            My Profile
+        </a>
+
+        <a class="nav-link" href="{{ url_for('post_load') }}">
+            Post Load
+        </a>
+
+        <a class="nav-link" href="{{ url_for('my_loads') }}">
+            My Loads
+        </a>
+
+        <a class="nav-link" href="{{ url_for('messages_sh') }}">
+            Messages
+        </a>
+
+        <a class="nav-link" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    {% elif session.get('user_type') == 'Carrier' %}
+
+        <a class="nav-link" href="{{ url_for('profile_cr') }}">
+            My Profile
+        </a>
+
+        <a class="nav-link" href="{{ url_for('av_loads') }}">
+            View Loads
+        </a>
+
+        <a class="nav-link" href="{{ url_for('messages_cr') }}">
+            Messages
+        </a>
+
+        <a class="nav-link" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a class="nav-link" href="{{ url_for('login') }}">
+            Login
+        </a>
+
+        <a class="nav-link" href="{{ url_for('register') }}">
+            Register
+        </a>
+
+    {% endif %}
+
+    <div class="sidebar-footer">
+        Designed & Developed by Alp Yurt
+    </div>
+
+</nav>
+
+<main class="main-content">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="card">
+                    <p>{{ message }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block body %}
+    {% endblock %}
+
+</main>
+
+</body>
